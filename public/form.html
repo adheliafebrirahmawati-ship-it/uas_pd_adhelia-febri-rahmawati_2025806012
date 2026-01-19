@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Form Berita | Portal Berita</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <aside class="sidebar">
+    <div class="sidebar-profile">
+      <div class="avatar">📰</div>
+      <h3>Admin Portal</h3>
+      <p>Manajemen Berita</p>
+    </div>
+
+    <div class="menu-section">MAIN</div>
+    <a href="index.html" class="menu-item">📊 Dashboard</a>
+
+    <div class="menu-section">MANAJEMEN</div>
+    <a href="form.html" class="menu-item active">✍️ Tambah Berita</a>
+    <a href="list.html" class="menu-item">📁 Daftar Berita</a>
+
+    <div class="sidebar-footer">
+      <button onclick="logout()">Logout</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <h1>Form Berita</h1>
+
+    <!-- ❗ FORM TIDAK SUBMIT -->
+    <form id="formBerita" class="form-box">
+
+      <label>Judul</label>
+      <input type="text" name="judul" id="judul" required>
+
+      <label>Isi Berita</label>
+      <textarea name="isi" id="isi" rows="6" required></textarea>
+
+      <label>Kategori</label>
+      <select name="kategori_id" id="kategori" required></select>
+
+      <label>Status</label>
+      <select name="status" id="status" required>
+        <option value="publish">Publish</option>
+        <option value="draft">Draft</option>
+      </select>
+
+      <!-- ❗ BUKAN SUBMIT -->
+      <button type="button" id="btnSimpan">Simpan Berita</button>
+    </form>
+  </main>
+</div>
+
+<script src="js/auth.js"></script>
+<script src="js/form.js"></script>
+<script>
+  cekLogin();
+  function logout() {
+    localStorage.clear();
+    window.location.href = "login.html";
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard | Portal Berita</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-profile">
+      <div class="avatar">📰</div>
+      <h3>Admin Portal</h3>
+      <p>Manajemen Berita</p>
+    </div>
+
+    <div class="menu-title">MAIN</div>
+    <a class="menu-item active" href="index.html">📊 Dashboard</a>
+
+    <div class="menu-title">MANAJEMEN</div>
+    <a class="menu-item" href="form.html">✍️ Tambah Berita</a>
+    <a class="menu-item" href="list.html">🗂️ Daftar Berita</a>
+
+    <div class="sidebar-footer">
+      <button onclick="logout()">Logout</button>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <h2>Dashboard</h2>
+
+    <!-- HERO -->
+    <div class="dashboard-hero">
+      <h1>Hallo Admin! 👋🏻</h1>
+      <p>
+        Selamat datang kembali di <strong>Portal Berita</strong>.<br>
+        Kelola konten, pantau status publikasi, dan siapkan berita terbaru hari ini.
+      </p>
+    </div>
+
+    <!-- STAT CARD -->
+    <div class="dashboard">
+      <div class="card">
+        <h3>Total Berita</h3>
+        <p id="totalBerita">0</p>
+      </div>
+      <div class="card">
+        <h3>Publish</h3>
+        <p id="publishBerita">0</p>
+      </div>
+      <div class="card">
+        <h3>Draft</h3>
+        <p id="draftBerita">0</p>
+      </div>
+    </div>
+<div class="pie"></div>
+<div class="loader"></div>
+
+    <!-- GRAFIK -->
+    <div class="chart-box">
+      <h3>Statistik Berita</h3>
+      <div class="chart">
+        <div class="bar publish">
+          <span id="chartPublish">0</span>
+          <small>Publish</small>
+        </div>
+        <div class="bar draft">
+          <span id="chartDraft">0</span>
+          <small>Draft</small>
+        </div>
+      </div>
+    </div>
+
+    <!-- TABLE -->
+    <div class="table-wrap">
+      <h3>Berita Terbaru</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Judul</th>
+            <th>Tanggal</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="tbodyDashboard"></tbody>
+      </table>
+    </div>
+
+  </main>
+</div>
+
+<script src="js/auth.js"></script>
+<script src="js/dashboard.js"></script>
+<script>
+function logout() {
+  localStorage.clear();
+  window.location.href = "login.html";
+}
+</script>
+
+</body>
+</html>
